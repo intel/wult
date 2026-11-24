@@ -9,7 +9,7 @@
 """ndl - a tool for measuring memory access latency observed by a network card."""
 
 # TODO: finish adding type hints to this module.
-from __future__ import annotations # Remove when switching to Python 3.10+.
+from __future__ import annotations
 
 import typing
 import argparse

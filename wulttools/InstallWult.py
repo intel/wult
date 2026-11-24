@@ -14,7 +14,7 @@ The 'install_wult()' function installs 'wult' into a virtual environment. 'pepc'
 both. Use 'InstallPepc.install_pepc()' and 'InstallStatsCollect.install_stats_collect()' for that.
 """
 
-from __future__ import annotations # Remove when switching to Python 3.10+.
+from __future__ import annotations
 
 import types
 import typing

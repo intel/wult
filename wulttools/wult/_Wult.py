@@ -11,7 +11,7 @@ wult - a tool for measuring C-state latency.
 """
 
 # TODO: finish adding type hints to this module.
-from __future__ import annotations # Remove when switching to Python 3.10+.
+from __future__ import annotations
 
 import sys
 import typing

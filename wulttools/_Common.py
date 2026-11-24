@@ -13,7 +13,7 @@ module require the 'args' object which represents the command-line arguments.
 """
 
 # TODO: finish adding type hints to this module.
-from __future__ import annotations # Remove when switching to Python 3.10+.
+from __future__ import annotations
 
 # TODO: Consider splitting this module into smaller modules. E.g., add _ToolStart.py,
 # _ToolReport.py, etc - similar to existing _ToolDeploy.py.

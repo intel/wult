@@ -10,7 +10,7 @@
 Provide an API for displaying measurement progress line.
 """
 
-from __future__ import annotations # Remove when switching to Python 3.10+.
+from __future__ import annotations
 
 import sys
 import time
