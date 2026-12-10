@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 # Requires: pepc>=2.0.10
-# Requires: stats-collect>=1.0.73
+# Requires: stats-collect>=1.0.74
 #
 # pepc (https://github.com/intel/pepc) and stats-collect
 # (https://github.com/intel/stats-collect) are not listed as pip dependencies to prevent a
