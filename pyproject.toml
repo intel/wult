@@ -17,7 +17,7 @@ classifiers = [
     "Topic :: System :: Operating System Kernels :: Linux",
     "Programming Language :: Python :: 3 :: Only",
 ]
-# Requires: pepc>=2.0.9
+# Requires: pepc>=2.0.10
 # Requires: stats-collect>=1.0.73
 #
 # pepc (https://github.com/intel/pepc) and stats-collect
