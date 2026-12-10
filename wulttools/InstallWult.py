@@ -37,7 +37,7 @@ if typing.TYPE_CHECKING:
     from typing import Final, Literal
     from pepclibs.helperlibs.ArgParse import SSHArgsTypedDict
     from pepclibs.helperlibs.ProcessManager import ProcessManagerType
-    from pepctools.PythonPrjInstaller import SudoAliasStyle
+    from pepctools.PythonPrjInstaller import SudoAliasStyleType
 
     class _CmdlineArgsTypedDict(SSHArgsTypedDict, total=False):
         """
@@ -59,7 +59,7 @@ if typing.TYPE_CHECKING:
         no_pkg_install: bool
         no_rcfile: bool
         no_sudo_alias: bool
-        sudo_alias_style: SudoAliasStyle | Literal[""]
+        sudo_alias_style: SudoAliasStyleType | Literal[""]
 
 _VERSION: Final[str] = "0.1"
 _TOOLNAME: Final[str] = "install-wult"
@@ -211,7 +211,7 @@ def install_wult(pman: ProcessManagerType,
                  no_pkg_install: bool = False,
                  no_rcfile: bool = False,
                  no_sudo_alias: bool = False,
-                 sudo_alias_style: SudoAliasStyle = "refresh") -> None:
+                 sudo_alias_style: SudoAliasStyleType = "refresh") -> None:
     """
     Install 'wult' on the target host into a Python virtual environment.
 
