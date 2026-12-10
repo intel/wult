@@ -12,10 +12,9 @@ discipline).
 """
 
 import re
-from pepclibs.helperlibs import Logging, ToolChecker, LocalProcessManager, ClassHelpers
+from pepclibs.helperlibs import Logging, ToolChecker, LocalProcessManager, ClassHelpers, ProcHelpers
 from pepclibs.helperlibs import KernelModule, KernelVersion
 from pepclibs.helperlibs.Exceptions import Error
-from statscollectlibs.helperlibs import ProcHelpers
 
 _LOG = Logging.getLogger(f"{Logging.MAIN_LOGGER_NAME}.wult.{__name__}")
 

@@ -10,9 +10,9 @@
 This module implements the base class for raw data provider classes.
 """
 
-from pepclibs.helperlibs import Logging, Trivial, ClassHelpers, KernelModule
+from pepclibs.helperlibs import Logging, Trivial, ClassHelpers, KernelModule, ProcHelpers
 from pepclibs.helperlibs.Exceptions import Error, ErrorTimeOut
-from statscollectlibs.helperlibs import ProcHelpers, FSHelpers
+from statscollectlibs.helperlibs import FSHelpers
 from wultlibs import Devices
 from wultlibs.helperlibs import Human
 

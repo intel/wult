@@ -11,9 +11,9 @@ This module provides API for dealing with Linux function trace buffer.
 """
 
 import contextlib
-from pepclibs.helperlibs import Logging, ClassHelpers
+from pepclibs.helperlibs import Logging, ClassHelpers, ProcHelpers
 from pepclibs.helperlibs.Exceptions import Error, ErrorNotSupported, ErrorTimeOut
-from statscollectlibs.helperlibs import ProcHelpers, FSHelpers
+from statscollectlibs.helperlibs import FSHelpers
 
 _LOG = Logging.getLogger(f"{Logging.MAIN_LOGGER_NAME}.wult.{__name__}")
 
