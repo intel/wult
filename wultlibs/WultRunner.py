@@ -268,6 +268,6 @@ class WultRunner(ClassHelpers.SimpleCloseContext):
     def close(self):
         """Stop the measurements."""
 
-        close_attrs = ("_dpp", "_prov", "_cpuidle")
+        close_attrs = {"_dpp": True, "_prov": True, "_cpuidle": self._close_cpuidle}
         unref_attrs = ("_res", "_dev", "_pman", "_stcoll")
         ClassHelpers.close(self, close_attrs=close_attrs, unref_attrs=unref_attrs)

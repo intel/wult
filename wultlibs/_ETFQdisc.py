@@ -210,4 +210,4 @@ class ETFQdisc(ClassHelpers.SimpleCloseContext):
         for modobj in self._loaded_modules:
             modobj.close()
 
-        ClassHelpers.close(self, close_attrs=("_tchk", "_pman"))
+        ClassHelpers.close(self, close_attrs={"_tchk": True, "_pman": self._close_pman})

@@ -91,4 +91,5 @@ class Nmcli(ClassHelpers.SimpleCloseContext):
 
     def close(self):
         """Uninitialize the object."""
-        ClassHelpers.close(self, close_attrs=("_pman",))
+
+        ClassHelpers.close(self, close_attrs={"_pman": self._close_pman})

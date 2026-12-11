@@ -272,7 +272,9 @@ class _CStates(ClassHelpers.SimpleCloseContext):
 
     def close(self):
         """Uninitialize and close the object."""
-        ClassHelpers.close(self, close_attrs=("_cpuidle",), unref_attrs=("_pman", "_rcsinfo"))
+
+        close_attrs = {"_cpuidle": self._close_cpuidle}
+        ClassHelpers.close(self, close_attrs=close_attrs, unref_attrs=("_pman", "_rcsinfo"))
 
 class _TSCRate:
     """

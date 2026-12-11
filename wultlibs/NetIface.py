@@ -310,4 +310,5 @@ class NetIface(ClassHelpers.SimpleCloseContext):
 
     def close(self):
         """Uninitialize the class object."""
-        ClassHelpers.close(self, close_attrs=("_pman",))
+
+        ClassHelpers.close(self, close_attrs={"_pman": self._close_pman})
