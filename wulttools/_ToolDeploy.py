@@ -29,7 +29,7 @@ from wultlibs.deploy import _Deploy
 
 if typing.TYPE_CHECKING:
     import argparse
-    from typing import cast, Callable
+    from typing import IO, cast, Callable
     from pepclibs.helperlibs.ArgParse import CommonArgsTypedDict, SSHArgsTypedDict
     from pepclibs.helperlibs.ProcessManager import ProcessManagerType
     from statscollectlibs.deploy.DeployBase import DeployInfoTypedDict
@@ -125,11 +125,10 @@ def _run_stats_collect_deploy(cmdl: _DeployCmdlArgsTypedDict, pman: ProcessManag
 
     with LocalProcessManager.LocalProcessManager() as lpman:
         try:
+            output_fobjs: tuple[IO[str] | None, IO[str] | None] = (None, None)
             if cmdl["debug"]:
-                kwargs = {"output_fobjs" : (sys.stdout, sys.stderr)}
-            else:
-                kwargs = {}
-            lpman.run_verify(cmd, **kwargs)
+                output_fobjs = (sys.stdout, sys.stderr)
+            lpman.run_verify(cmd, output_fobjs=output_fobjs)
         except Error as err:
             _LOG.warning("Failed to deploy statistics collectors%s", pman.hostmsg)
             _LOG.debug(str(err))
