@@ -52,10 +52,20 @@ Changelog = "https://github.com/intel/wult/blob/main/CHANGELOG.md"
 [tool.uv]
 package = false
 
+[tool.ruff]
+line-length = 100
+
 [tool.ruff.lint]
 # F401 = unused-import, disable because pylint checks for this too, and it is
 # more convenient to add exceptions for pylint than for ruff.
-ignore = ["F401"]
+# N999 = invalid-module-name, the project uses CamelCase module names.
+# BLE001 = blind-except, pylint checks for this too ('broad-except'), same reason as F401.
+# UP007 = non-pep604-annotation-union, 'X | Y' fails in Python 3.9 in some cases.
+# Remove when the minimum Python version is 3.10.
+# SIM115 = open-file-with-context-handler, pylint checks for this too ('consider-using-with'),
+# same reason as F401.
+# PIE808 = unnecessary-range-start, an explicit 'range(0, N)' start is more readable.
+ignore = ["F401", "N999", "BLE001", "UP007", "SIM115", "PIE808"]
 
 [tool.pydoclint]
 style = 'google'
@@ -64,12 +74,19 @@ allow-init-docstring = true
 arg-type-hints-in-docstring = false
 check-return-types = false
 skip-checking-raises = true
+# Do not require yield types in the "Yields:" section, the signature already gives them.
+check-yield-types = false
+# Do not require declaring the docstring 'Attributes:' in the class body, instance
+# attributes are set in '__init__()'.
+check-class-attributes = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.mypy]
 check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
 mypy_path = "../pepc:../stats-collect"
 
 [tool.pyright]
