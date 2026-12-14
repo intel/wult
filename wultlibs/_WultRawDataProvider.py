@@ -103,9 +103,9 @@ class WultRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
                 with self._pman.open(ldist_path, "w") as fobj:
                     fobj.write(str(ldist))
             except Error as err:
-                raise Error(f"can't to change launch distance range\nfailed to open '{ldist_path}'"
-                            f"{self._pman.hostmsg} and write {ldist} to it:\n"
-                            f"{err.indent(2)}") from err
+                raise err.wrap(f"can't to change launch distance range\nfailed to open "
+                               f"'{ldist_path}'{self._pman.hostmsg} and write {ldist} to "
+                               f"it") from err
 
     def _get_ldist_limits(self):
         """Returns the min. and max. launch distance supported by the driver."""
@@ -119,8 +119,8 @@ class WultRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
             with self._pman.open(limit_path, "r") as fobj:
                 ldist_max = fobj.read().strip()
         except Error as err:
-            raise Error(f"failed to read launch distance limit from '{limit_path}'"
-                        f"{self._pman.hostmsg}:\n{err.indent(2)}") from err
+            raise err.wrap(f"failed to read launch distance limit from '{limit_path}'"
+                           f"{self._pman.hostmsg}") from err
 
         ldist_min = Trivial.str_to_int(ldist_min, what="min. launch distance value")
         if ldist_min < 0:

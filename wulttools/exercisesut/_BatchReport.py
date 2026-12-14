@@ -44,9 +44,9 @@ class BatchReport(_Common.CmdlineRunner):
             infopath = respaths[0] / "info.yml"
             resinfo = YAML.load(infopath)
         except Error as err:
-            errormsg = Error(str(err)).indent(2)
-            raise ErrorNotFound(f"Failed to read result information from '{infopath}, the results "
-                                f"may be incomplete'\n{errormsg}") from err
+            raise err.wrap_as(ErrorNotFound, f"Failed to read result information from "
+                                             f"'{infopath}', the results may be "
+                                             f"incomplete") from err
 
         if "toolname" not in resinfo:
             raise ErrorNotFound(f"Failed to read toolname from '{infopath}'")

@@ -88,7 +88,7 @@ class MetricDTabBuilder(_DTabBuilder.DTabBuilder):
         try:
             self._smrytbl.generate(self._smry_path)
         except Error as err:
-            raise Error(f"failed to generate summary table:\n{err.indent(2)}") from err
+            raise err.wrap("failed to generate summary table") from err
 
     def _add_histogram(self, mdef, cumulative=False, xbins=None):
         """Extends 'super()._add_histogram()' by adding custom binning."""
