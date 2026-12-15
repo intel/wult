@@ -13,6 +13,8 @@ Versioning practices: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- No functional changes, just require pepc v2.0.12 or newer.
+
 ## [1.12.71] - 2026-12-12
 
 ### Changed
