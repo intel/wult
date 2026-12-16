@@ -44,7 +44,7 @@ WULT_TOOLNAME = WultToolInfo.TOOLNAME
 TOOLNAME = ToolInfo.TOOLNAME
 VERSION = ToolInfo.VERSION
 
-_LOG = Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=ToolInfo.TOOLNAME)
+_LOG = Logging.getLogger(Logging.MAIN_LOGGER_NAME)
 
 reset_actions_text = ", ".join([pinfo["text"] for pinfo in _Common.RESET_PROPS.values()])
 
@@ -327,6 +327,7 @@ def main():
     """Script entry point."""
 
     try:
+        _LOG.configure(prefix=ToolInfo.TOOLNAME)
         args = parse_arguments()
 
         if not getattr(args, "func", None):

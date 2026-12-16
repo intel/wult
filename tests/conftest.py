@@ -8,9 +8,17 @@
 # Author: Antti Laakso <antti.laakso@linux.intel.com>
 
 """
-This configuration file adds the '--devid' option, to allow user to specify device ID to run the
-tests on.
+This configuration file configures the logger and adds the '--devid' option, to allow user to
+specify device ID to run the tests on.
 """
+
+from pepclibs.helperlibs import Logging
+
+
+def pytest_configure():
+    """Configure the logger for the test run."""
+
+    Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix="wult", argv=[])
 
 def pytest_addoption(parser):
     """Add custom pytest options."""

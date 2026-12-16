@@ -47,7 +47,7 @@ _PBE_DEPLOY_INFO: DeployInfoTypedDict = {
     },
 }
 
-_LOG = Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=ToolInfo.TOOLNAME)
+_LOG = Logging.getLogger(Logging.MAIN_LOGGER_NAME)
 
 class _PrintManPathAction(argparse.Action):
     """
@@ -240,6 +240,7 @@ def main():
     """Script entry point."""
 
     try:
+        _LOG.configure(prefix=ToolInfo.TOOLNAME)
         do_main()
     except KeyboardInterrupt:
         _LOG.info("\nInterrupted, exiting")

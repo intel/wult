@@ -86,10 +86,7 @@ _RST_PATHS: Final[tuple[Path, ...]] = (
 
 _MAN_DIR: Final[Path] = Path("wultdata/man/man1")
 
-# Configure the root 'main' logger, not the child 'main.wult', so that messages from pepctools
-# ('main.pepc.*') are also visible (e.g. 'ReleaseHelpers' push instructions).
 _LOG = Logging.getLogger(f"{Logging.MAIN_LOGGER_NAME}.wult")
-Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=_TOOLNAME)
 
 def _build_arguments_parser() -> ArgParse.ArgsParser:
     """
@@ -313,6 +310,10 @@ def main():
     """
 
     try:
+        # Configure the root 'main' logger, not the child 'main.wult', so that messages from
+        # pepctools ('main.pepc.*') are also visible (e.g. 'ReleaseHelpers' push instructions).
+        Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=_TOOLNAME)
+
         args = _parse_arguments()
         cmdl = _get_cmdline_args(args)
         _main(cmdl)

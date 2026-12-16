@@ -50,7 +50,7 @@ _NDL_DEPLOY_INFO: DeployInfoTypedDict = {
     },
 }
 
-_LOG = Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=ToolInfo.TOOLNAME)
+_LOG = Logging.getLogger(Logging.MAIN_LOGGER_NAME)
 
 def _get_axes_default(name):
     """Returns the default CSV column names for X- or Y-axes, as well as histograms."""
@@ -310,6 +310,7 @@ def main():
     """Script entry point."""
 
     try:
+        _LOG.configure(prefix=ToolInfo.TOOLNAME)
         do_main()
     except KeyboardInterrupt:
         _LOG.info("\nInterrupted, exiting")

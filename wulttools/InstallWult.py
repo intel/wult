@@ -63,10 +63,7 @@ if typing.TYPE_CHECKING:
 _VERSION: Final[str] = "0.1"
 _TOOLNAME: Final[str] = "install-wult"
 
-# Configure the root 'main' logger, not the child 'main.wult', so that debug messages from
-# pepclibs ('main.pepc.*') and statscollecttools ('main.stats-collect.*') are also captured.
 _LOG = Logging.getLogger(f"{Logging.MAIN_LOGGER_NAME}.wult")
-Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=_TOOLNAME)
 
 # The upstream 'wult' project Git URL and branch.
 WULT_GIT_INSTALL_SRC: Final[str] = "git+https://github.com/intel/wult.git@release"
@@ -309,6 +306,11 @@ def main():
     """
 
     try:
+        # Configure the root 'main' logger, not the child 'main.wult', so that debug messages from
+        # pepclibs ('main.pepc.*') and statscollecttools ('main.stats-collect.*') are also
+        # captured.
+        Logging.getLogger(Logging.MAIN_LOGGER_NAME).configure(prefix=_TOOLNAME)
+
         args = _parse_arguments()
         cmdl = _get_cmdline_args(args)
 
