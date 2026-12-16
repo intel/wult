@@ -24,8 +24,10 @@ Test module for 'wult' project. Includes following bad input tests for both, 'wu
 # pylint: disable=redefined-outer-name
 # pylint: disable=unused-import
 
-from common import tool
 from pepclibs.helperlibs.Exceptions import Error
+
+from tests.common import tool
+
 
 def test_bad_input_data(tool):
     """Test 'filter', 'report', 'start', and 'calc' commands for bad input data."""

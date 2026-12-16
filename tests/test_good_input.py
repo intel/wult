@@ -17,7 +17,8 @@ Test module for 'wult' project. Tests following commands for 'wult' and 'ndl':
 # pylint: disable=redefined-outer-name
 # pylint: disable=unused-import
 
-from common import tool
+from tests.common import tool
+
 
 def test_good_input_data(tool):
     """Test 'filter', 'report', and 'calc' commands for good input data."""
