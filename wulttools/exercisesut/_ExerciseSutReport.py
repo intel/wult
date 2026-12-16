@@ -10,6 +10,7 @@
 
 from pathlib import Path
 from pepclibs.helperlibs import Logging, Trivial
+from pepclibs.helperlibs.Exceptions import Error
 from wulttools.exercisesut import _Common, _BatchReport
 
 _LOG = Logging.getLogger(f"{Logging.MAIN_LOGGER_NAME}.wult.{__name__}")
@@ -22,7 +23,7 @@ def report_command(args):
         return
 
     if not args.respaths:
-        _LOG.error_out("please, provide one or multiple paths to be searched for test results")
+        raise Error("Please, provide one or multiple paths to be searched for test results")
 
     with _BatchReport.BatchReport(args.respaths, dry_run=args.dry_run, jobs=args.jobs,
                                   toolpath=args.toolpath, toolopts=args.toolopts,

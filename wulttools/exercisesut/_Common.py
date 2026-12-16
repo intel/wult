@@ -191,12 +191,11 @@ class CmdlineRunner(ClassHelpers.SimpleCloseContext):
     def _handle_error(self, cmd):
         """Handle error for running command 'cmd'."""
 
-        msg = f"failed to run command:\n'{cmd}'"
+        msg = f"Failed to run command:\n'{cmd}'"
         if self._ignore_errors:
             _LOG.error(msg)
         else:
-            msg += "\nstop processing more commands and exit"
-            _LOG.error_out(msg)
+            raise Error(f"{msg}\nStop processing more commands and exit")
 
     def _get_completed_procs(self):
         """Yield completed command process objects."""

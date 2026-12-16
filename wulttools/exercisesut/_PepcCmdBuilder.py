@@ -332,8 +332,8 @@ class _PropIteratorBase(ClassHelpers.SimpleCloseContext):
         try:
             self._init_props_dict()
         except Error as err:
-            _LOG.error_out("initializing property information failed%s:\n%s",
-                           self._pman.hostmsg, err)
+            errmsg = f"Initializing property information failed{self._pman.hostmsg}"
+            raise err.wrap(errmsg) from err
 
     def close(self):
         """Uninitialize the class object."""

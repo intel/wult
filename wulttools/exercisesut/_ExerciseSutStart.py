@@ -12,7 +12,7 @@ import contextlib
 import itertools
 from pepclibs import CPUIdle, CPUInfo
 from pepclibs.helperlibs import Logging, Trivial, Systemctl
-from pepclibs.helperlibs.Exceptions import ErrorNotSupported
+from pepclibs.helperlibs.Exceptions import Error, ErrorNotSupported
 from statscollecttools import ToolInfo as StcToolInfo
 from wulttools._Common import get_pman
 from wulttools.exercisesut import _Common, ToolInfo, _CmdBuilder, _PepcCmdBuilder
@@ -40,13 +40,10 @@ def _prepare_props(args):
     return props
 
 def _check_args(args, inprops):
-    """
-    Check arguments and print error message and exit if we cannot proceed with provided
-    arguments.
-    """
+    """Check arguments and raise an error if we cannot proceed with provided arguments."""
 
     if args.only_measured_cpu and args.cpus is None:
-        _LOG.error_out("please provide CPU numbers with '--only-measured-cpu', use '--cpus'")
+        raise Error("Please provide CPU numbers with '--only-measured-cpu', use '--cpus'")
 
     if not inprops:
         if args.state_reset:
@@ -56,10 +53,10 @@ def _check_args(args, inprops):
                    "with. See '%s start -h' for help.", ToolInfo.TOOLNAME)
 
     if args.toolpath.name in (WULT_TOOLNAME, NDL_TOOLNAME) and not args.devids:
-        _LOG.error_out("please, provide device ID to measure with, use '--devids'")
+        raise Error("Please, provide device ID to measure with, use '--devids'")
 
     if args.toolpath.name == STC_TOOLNAME and not args.command:
-        _LOG.error_out("please, provide the command 'stats-collect' should run, use '--command'")
+        raise Error("Please, provide the command 'stats-collect' should run, use '--command'")
 
 def _deploy(wcb, runner):
     """Deploy workload tool to the target system."""
