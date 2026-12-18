@@ -50,7 +50,7 @@ class RawDataProviderBase(ClassHelpers.SimpleCloseContext):
 
             msg = str(err)
             if self.ldist[0] == self.ldist[1]:
-                msg += "\nProvided launch disatnce: {ldist0}"
+                msg += f"\nProvided launch disatnce: {ldist0}"
             else:
                 msg += f"\nProvided launch disatnce range: [{ldist0}, {ldist1}]"
 

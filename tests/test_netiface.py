@@ -115,3 +115,4 @@ def test_su():
     privileged = [(cmd, su) for cmd, su in pman.calls if cmd != "ip address show eth0"]
     assert len(privileged) == 5
     assert all(su for _, su in privileged)
+    assert ("open /proc/sys/net/ipv6/conf/eth0/disable_ipv6", True) in privileged

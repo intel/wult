@@ -125,7 +125,7 @@ def _get_remote_cpus(pman, ifname, cpuinfo):
         rcpus = new_rcpus
 
     if not rcpus:
-        raise ErrorNotFound("no remote CPUs found to the NIC '{ifname}'{pman.hostmsg}")
+        raise ErrorNotFound(f"no remote CPUs found to the NIC '{ifname}'{pman.hostmsg}")
 
     return list(rcpus)
 

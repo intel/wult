@@ -158,7 +158,7 @@ class NetIface(ClassHelpers.SimpleCloseContext):
     def disable_ipv6(self):
         """Disable IPv6 for the network interface."""
 
-        path = Path("/proc/sys/net/ipv6/conf/{self.ifname}/disable_ipv6")
+        path = Path(f"/proc/sys/net/ipv6/conf/{self.ifname}/disable_ipv6")
         if self._pman.is_file(path):
             with self._pman.open(path, "w", su=True) as fobj:
                 fobj.write("1")
