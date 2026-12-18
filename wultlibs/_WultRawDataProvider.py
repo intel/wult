@@ -82,13 +82,13 @@ class WultRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
     def start(self):
         """Start the measurements."""
 
-        with self._pman.open(self._enabled_path, "w") as fobj:
+        with self._pman.open(self._enabled_path, "w", su=True) as fobj:
             fobj.write("1")
 
     def stop(self):
         """Stop the measurements."""
 
-        with self._pman.open(self._enabled_path, "w") as fobj:
+        with self._pman.open(self._enabled_path, "w", su=True) as fobj:
             fobj.write("0")
 
     def _set_launch_distance(self):
@@ -99,7 +99,7 @@ class WultRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
 
         for ldist, ldist_path in zip(reversed(self.ldist), [to_path, from_path]):
             try:
-                with self._pman.open(ldist_path, "w") as fobj:
+                with self._pman.open(ldist_path, "w", su=True) as fobj:
                     fobj.write(str(ldist))
             except Error as err:
                 raise err.wrap(f"can't to change launch distance range\nfailed to open "
@@ -111,11 +111,11 @@ class WultRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
 
         try:
             limit_path = self._basedir / "ldist_min_nsec"
-            with self._pman.open(limit_path, "r") as fobj:
+            with self._pman.open(limit_path, "r", su=True) as fobj:
                 ldist_min = fobj.read().strip()
 
             limit_path = self._basedir / "ldist_max_nsec"
-            with self._pman.open(limit_path, "r") as fobj:
+            with self._pman.open(limit_path, "r", su=True) as fobj:
                 ldist_max = fobj.read().strip()
         except Error as err:
             raise err.wrap(f"failed to read launch distance limit from '{limit_path}'"

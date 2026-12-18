@@ -24,7 +24,7 @@ class PbeRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
         """Change launch distance to 'ldist'."""
 
         try:
-            with self._pman.open(self._basedir / "ldist_nsec", "w") as fobj:
+            with self._pman.open(self._basedir / "ldist_nsec", "w", su=True) as fobj:
                 fobj.write(f"{ldist}")
         except Exception as err:
             errmsg = Error(str(err)).indent(2)
@@ -34,7 +34,7 @@ class PbeRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
         """Start the measurements."""
 
         try:
-            with self._pman.open(self._enable_path, "w") as fobj:
+            with self._pman.open(self._enable_path, "w", su=True) as fobj:
                 fobj.write("1")
         except Error as err:
             errmsg = err.indent(2)
@@ -46,7 +46,7 @@ class PbeRawDataProvider(_RawDataProvider.DrvRawDataProviderBase):
         """Stop the measurements."""
 
         try:
-            with self._pman.open(self._enable_path, "w") as fobj:
+            with self._pman.open(self._enable_path, "w", su=True) as fobj:
                 fobj.write("0")
         except Error as err:
             errmsg = err.indent(2)
