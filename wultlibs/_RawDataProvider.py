@@ -163,7 +163,7 @@ class DrvRawDataProviderBase(RawDataProviderBase):
             drvobj = KernelModule.KernelModule(drvname, pman=pman, dmesg=dev.dmesg_obj)
             self.drvobjs.append(drvobj)
 
-        self.debugfs_mntpoint, self._unmount_debugfs = FSHelpers.mount_debugfs(pman=pman)
+        self.debugfs_mntpoint, self._unmount_debugfs = FSHelpers.mount_debugfs(pman=pman, su=True)
 
     def close(self):
         """Uninitialize everything."""
@@ -185,7 +185,8 @@ class DrvRawDataProviderBase(RawDataProviderBase):
 
         if getattr(self, "_unmount_debugfs", None):
             try:
-                self._pman.run_verify(f"umount {shlex.quote(str(self.debugfs_mntpoint))}")
+                self._pman.run_verify(f"umount {shlex.quote(str(self.debugfs_mntpoint))}",
+                                      su=True)
             except Error as err:
                 _LOG.warning(err)
 

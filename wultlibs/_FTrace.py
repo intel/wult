@@ -128,7 +128,8 @@ class FTrace(ClassHelpers.SimpleCloseContext):
         self._unmount_debugfs = None
         self._disable_tracing = None
 
-        self._debugfs_mntpoint, self._unmount_debugfs = FSHelpers.mount_debugfs(pman=self._pman)
+        self._debugfs_mntpoint, self._unmount_debugfs = FSHelpers.mount_debugfs(pman=self._pman,
+                                                                                su=True)
         self._paths["trace"] = self._debugfs_mntpoint.joinpath("tracing/trace")
         self._paths["trace_pipe"] = \
             self._debugfs_mntpoint.joinpath(f"tracing/per_cpu/cpu{cpu}/trace_pipe")
@@ -175,6 +176,7 @@ class FTrace(ClassHelpers.SimpleCloseContext):
 
         if getattr(self, "_unmount_debugfs", None):
             with contextlib.suppress(Error):
-                self._pman.run_verify(f"umount {shlex.quote(str(self._debugfs_mntpoint))}")
+                self._pman.run_verify(f"umount {shlex.quote(str(self._debugfs_mntpoint))}",
+                                      su=True)
 
         ClassHelpers.close(self, unref_attrs=("_reader", "_pman"))
