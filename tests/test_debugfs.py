@@ -16,7 +16,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from pepclibs.helperlibs.Exceptions import Error
+from pepclibs.helperlibs.Exceptions import Error, ErrorNotSupported
 
 from wultlibs import _FTrace, _RawDataProvider
 
@@ -120,6 +120,34 @@ def test_ftrace_mount(monkeypatch: pytest.MonkeyPatch):
     with pytest.raises(Error, match="Fake mount failure"):
         _FTrace.FTrace(pman, 0)
     assert calls == [True]
+
+class _NoFTraceProcessManager(_FakeProcessManager):
+    """A fake process manager without the ftrace files."""
+
+    def is_file(self, path: Path, su: bool = False) -> bool:
+        """
+        Pretend that the file does not exist.
+
+        Args:
+            path: The path to check, ignored.
+            su: The 'su' argument value, ignored.
+
+        Returns:
+            'False'.
+        """
+
+        _ = path, su
+        return False
+
+def test_ftrace_init_failure_umount(monkeypatch: pytest.MonkeyPatch):
+    """Test that 'FTrace' unmounts the debugfs it mounted when its constructor fails."""
+
+    pman = _NoFTraceProcessManager()
+    _mock_mount_debugfs(monkeypatch, _FTrace)
+
+    with pytest.raises(ErrorNotSupported, match="ftrace file"):
+        _FTrace.FTrace(pman, 0)
+    assert pman.cmds == [_UMOUNT_CMD]
 
 def test_raw_data_provider_mount(monkeypatch: pytest.MonkeyPatch):
     """Test that 'DrvRawDataProviderBase' mounts and unmounts debugfs with superuser privileges."""

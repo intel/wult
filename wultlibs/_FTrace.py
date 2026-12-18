@@ -128,14 +128,22 @@ class FTrace(ClassHelpers.SimpleCloseContext):
         self._unmount_debugfs = None
         self._disable_tracing = None
 
-        self._debugfs_mntpoint, self._unmount_debugfs = FSHelpers.mount_debugfs(pman=self._pman,
-                                                                                su=True)
-        self._paths["trace"] = self._debugfs_mntpoint.joinpath("tracing/trace")
-        self._paths["trace_pipe"] = \
-            self._debugfs_mntpoint.joinpath(f"tracing/per_cpu/cpu{cpu}/trace_pipe")
-        self._paths["tracing_on"] = self._debugfs_mntpoint.joinpath("tracing/tracing_on")
-        self._paths["current_tracer"] = self._debugfs_mntpoint.joinpath("tracing/current_tracer")
-        self._paths["set_event"] = self._debugfs_mntpoint.joinpath("tracing/set_event")
+        mntpoint, self._unmount_debugfs = FSHelpers.mount_debugfs(pman=self._pman, su=True)
+        self._debugfs_mntpoint = mntpoint
+        try:
+            self._init(cpu, mntpoint)
+        except BaseException:
+            self.close()
+            raise
+
+    def _init(self, cpu, mntpoint):
+        """Initialize the ftrace paths and state for debugfs mounted at 'mntpoint'."""
+
+        self._paths["trace"] = mntpoint.joinpath("tracing/trace")
+        self._paths["trace_pipe"] = mntpoint.joinpath(f"tracing/per_cpu/cpu{cpu}/trace_pipe")
+        self._paths["tracing_on"] = mntpoint.joinpath("tracing/tracing_on")
+        self._paths["current_tracer"] = mntpoint.joinpath("tracing/current_tracer")
+        self._paths["set_event"] = mntpoint.joinpath("tracing/set_event")
 
         for path in self._paths.values():
             if not self._pman.is_file(path, su=True):
