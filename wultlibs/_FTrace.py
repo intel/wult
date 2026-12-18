@@ -58,7 +58,7 @@ class FTrace(ClassHelpers.SimpleCloseContext):
         """Reset the function tracer to a known state."""
 
         # Enable tracing if necessary.
-        with self._pman.open(self._paths["tracing_on"], "w+") as fobj:
+        with self._pman.open(self._paths["tracing_on"], "w+", su=True) as fobj:
             val = fobj.read()
             if val.strip() != "1":
                 _LOG.debug("enabling tracing")
@@ -67,20 +67,20 @@ class FTrace(ClassHelpers.SimpleCloseContext):
 
         # Set current tracer to 'nop'. There are multiple ftrace output formats, and not all are
         # supported by this module. Reset ftrace to the default format.
-        with self._pman.open(self._paths["current_tracer"], "w+") as fobj:
+        with self._pman.open(self._paths["current_tracer"], "w+", su=True) as fobj:
             val = fobj.read()
             if val.strip() != "nop":
                 _LOG.debug("setting tracer to 'nop'")
                 fobj.write("nop")
 
         # Disable all trace events.
-        with self._pman.open(self._paths["set_event"], "w") as fobj:
+        with self._pman.open(self._paths["set_event"], "w", su=True) as fobj:
             _LOG.debug("clearing trace events")
             fobj.write("")
 
         # Clear the function trace buffer.
         _LOG.debug("clearing the trace buffer")
-        with self._pman.open(self._paths["trace"], "w+") as fobj:
+        with self._pman.open(self._paths["trace"], "w+", su=True) as fobj:
             fobj.write("0")
 
     def getlines(self):
@@ -89,7 +89,7 @@ class FTrace(ClassHelpers.SimpleCloseContext):
         """
 
         if self._reader is None:
-            self._reader = self._pman.run_async(self._reader_cmd)
+            self._reader = self._pman.run_async(self._reader_cmd, su=True)
 
         while True:
             stdout, stderr, exitcode = self._reader.wait(timeout=self.timeout, lines=[32, 0],
@@ -138,13 +138,13 @@ class FTrace(ClassHelpers.SimpleCloseContext):
         self._paths["set_event"] = self._debugfs_mntpoint.joinpath("tracing/set_event")
 
         for path in self._paths.values():
-            if not self._pman.is_file(path):
+            if not self._pman.is_file(path, su=True):
                 raise ErrorNotSupported(f"linux ftrace file '{path}' not found{self._pman.hostmsg}")
 
         self._reader_cmd = f"cat {self._paths['trace_pipe']}"
         name = "stale wult function trace reader process"
         ProcHelpers.signal_processes(self._reader_cmd, include_children=True, log=True, name=name,
-                                   pman=self._pman)
+                                   pman=self._pman, su=True)
 
         self._reset_state()
 
@@ -154,7 +154,7 @@ class FTrace(ClassHelpers.SimpleCloseContext):
         path = self._debugfs_mntpoint.joinpath(f"tracing/events/{event}/enable")
         _LOG.debug("enabling trace event '%s'", event)
 
-        with self._pman.open(path, "w") as fobj:
+        with self._pman.open(path, "w", su=True) as fobj:
             fobj.write("1")
 
     def close(self):
@@ -165,12 +165,12 @@ class FTrace(ClassHelpers.SimpleCloseContext):
                 _LOG.debug("killing the function trace reader process PID %d%s",
                            self._reader.pid, self._pman.hostmsg)
                 ProcHelpers.signal_pids((self._reader.pid,), include_children=True, must_die=False,
-                                      pman=self._pman)
+                                      pman=self._pman, su=True)
             self._reader.close()
 
         if getattr(self, "_disable_tracing", None):
             with contextlib.suppress(Error):
-                with self._pman.open(self._paths["tracing_on"], "w+") as fobj:
+                with self._pman.open(self._paths["tracing_on"], "w+", su=True) as fobj:
                     fobj.write("0")
                 self._disable_tracing = False
 
