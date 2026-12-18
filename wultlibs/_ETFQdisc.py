@@ -50,7 +50,8 @@ class ETFQdisc(ClassHelpers.SimpleCloseContext):
     def _run_tc_cmd(self, cmd):
         """This is a helper for running a 'tc' command specified in 'cmd'."""
 
-        stdout, stderr, exitcode = self._pman.run(cmd)
+        # The error check below matches English error messages, so force the C locale.
+        stdout, stderr, exitcode = self._pman.run(cmd, env={"LC_ALL": "C"})
         if exitcode:
             errmsg = self._pman.get_cmd_failure_msg(cmd, stdout, stderr, exitcode)
             errors = {"Operation not supported",

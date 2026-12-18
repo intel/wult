@@ -70,7 +70,8 @@ class DeployDrivers(DeployInstallableBase.DeployInstallableBase):
             if make_opts:
                 cmd += " " + make_opts
 
-            stdout, stderr, exitcode = self._bpman.run(cmd)
+            # The error checks below match English error messages, so force the C locale.
+            stdout, stderr, exitcode = self._bpman.run(cmd, env={"LC_ALL": "C"})
             if exitcode != 0:
                 msg = self._bpman.get_cmd_failure_msg(cmd, stdout, stderr, exitcode)
                 if "synth_event_" in stderr:
