@@ -141,12 +141,12 @@ class NetIface(ClassHelpers.SimpleCloseContext):
     def up(self): # pylint: disable=invalid-name
         """Bring the network interface up."""
 
-        self._pman.run_verify(f"ip link set dev {self.ifname} up")
+        self._pman.run_verify(f"ip link set dev {self.ifname} up", su=True)
 
     def down(self):
         """Bring the network interface down."""
 
-        self._pman.run_verify(f"ip link set dev {self.ifname} down")
+        self._pman.run_verify(f"ip link set dev {self.ifname} down", su=True)
 
     def get_operstate(self):
         """Return the operational state of the interface (up, down, etc)."""
@@ -160,7 +160,7 @@ class NetIface(ClassHelpers.SimpleCloseContext):
 
         path = Path("/proc/sys/net/ipv6/conf/{self.ifname}/disable_ipv6")
         if self._pman.is_file(path):
-            with self._pman.open(path, "w") as fobj:
+            with self._pman.open(path, "w", su=True) as fobj:
                 fobj.write("1")
 
     def wait_for_carrier(self, timeout):
@@ -207,7 +207,7 @@ class NetIface(ClassHelpers.SimpleCloseContext):
         """
 
         self._saved_ip_info = self.get_ip_info()
-        self._pman.run_verify(f"ip address add {ip} dev {self.ifname}")
+        self._pman.run_verify(f"ip address add {ip} dev {self.ifname}", su=True)
 
     def restore_ipv4_addr(self):
         """
@@ -226,7 +226,8 @@ class NetIface(ClassHelpers.SimpleCloseContext):
                 return
             cmd = "del"
 
-        self._pman.run_verify(f"ip address {cmd} {info['ipv4']['ip_cidr']} dev {self.ifname}")
+        self._pman.run_verify(f"ip address {cmd} {info['ipv4']['ip_cidr']} dev {self.ifname}",
+                              su=True)
 
     def _get_hw_addr(self):
         """
