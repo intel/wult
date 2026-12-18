@@ -28,7 +28,7 @@ class ETFQdisc(ClassHelpers.SimpleCloseContext):
 
         # Reset the qdisc of the network interface to default. The command may fail, for example if
         # the configuration is already "default", so ignore the errors.
-        self._pman.run(f"tc qdisc del dev {self._ifname} root")
+        self._pman.run(f"tc qdisc del dev {self._ifname} root", su=True)
 
     def configured(self):
         """Return 'True' if network ETF qdisc has been configured."""
@@ -51,7 +51,7 @@ class ETFQdisc(ClassHelpers.SimpleCloseContext):
         """This is a helper for running a 'tc' command specified in 'cmd'."""
 
         # The error check below matches English error messages, so force the C locale.
-        stdout, stderr, exitcode = self._pman.run(cmd, env={"LC_ALL": "C"})
+        stdout, stderr, exitcode = self._pman.run(cmd, env={"LC_ALL": "C"}, su=True)
         if exitcode:
             errmsg = self._pman.get_cmd_failure_msg(cmd, stdout, stderr, exitcode)
             errors = {"Operation not supported",
@@ -90,12 +90,12 @@ class ETFQdisc(ClassHelpers.SimpleCloseContext):
 
         # Kill a possibly stale 'phc2sys' process.
         ProcHelpers.signal_processes(r"^phc2sys .*", include_children=True, log=True,
-                                   name="stale 'phc2sys' processes", pman=self._pman)
+                                   name="stale 'phc2sys' processes", pman=self._pman, su=True)
 
         freq = 1.0 / sync_period
         cmd = f"{self._phc2sys_path} -s CLOCK_REALTIME -c {self._ifname} -R {freq:.5} -O " \
               f"{tai_offset}"
-        self._phc2sys_proc = self._pman.run_async(cmd)
+        self._phc2sys_proc = self._pman.run_async(cmd, su=True)
 
         # Make sure the process did not exit immediately.
         stdout, stderr, exitcode = self._phc2sys_proc.wait(timeout=1)
@@ -109,7 +109,7 @@ class ETFQdisc(ClassHelpers.SimpleCloseContext):
         _LOG.debug("killing the the phc2sys process PID %d%s",
                    self._phc2sys_proc.pid, self._pman.hostmsg)
         ProcHelpers.signal_pids((self._phc2sys_proc.pid,), include_children=True, must_die=False,
-                              pman=self._pman)
+                              pman=self._pman, su=True)
         self._phc2sys_proc.close()
         self._phc2sys_proc = None
 
