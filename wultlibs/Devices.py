@@ -158,7 +158,7 @@ class _PCIDevice(_DeviceBase):
         bound = True
 
         try:
-            with self._pman.open(path, "wt") as fobj:
+            with self._pman.open(path, "wt", su=True) as fobj:
                 _LOG.debug("writing '%s' to file '%s'", val, path)
                 fobj.write(val)
         except Error:
@@ -168,7 +168,7 @@ class _PCIDevice(_DeviceBase):
             # Probably the driver already knows about this PCI ID. Use the 'bind' file in this case.
             path = f"{drvpath}/bind"
             val = self._pci_info["addr"]
-            with self._pman.open(path, "wt") as fobj:
+            with self._pman.open(path, "wt", su=True) as fobj:
                 _LOG.debug("writing '%s' to file '%s'", val, path)
                 try:
                     fobj.write(val)
@@ -201,7 +201,7 @@ class _PCIDevice(_DeviceBase):
         failmsg = f"failed to unbind PCI device '{self._pci_info['addr']}' from driver " \
                   f"'{drvname}'{self._pman.hostmsg}"
 
-        with self._pman.open(drvpath / "unbind", "wt") as fobj:
+        with self._pman.open(drvpath / "unbind", "wt", su=True) as fobj:
             _LOG.debug("writing '%s' to '%s'", self._pci_info["addr"], drvpath / "unbind")
             try:
                 fobj.write(self._pci_info["addr"])
