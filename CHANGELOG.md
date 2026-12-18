@@ -13,6 +13,9 @@ Versioning practices: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- No functional changes, just update with changed pepc APIs. Require pepc
+  v2.0.14 and stats-collect v1.0.79 or newer.
+
 ## [1.12.73] - 2026-12-16
 
 ### Changed
