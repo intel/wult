@@ -10,5 +10,5 @@ This module provides constants for information about the 'ndl' tool, such as ver
 and tool name.
 """
 
-VERSION = "1.12.73"
+VERSION = "1.12.74"
 TOOLNAME = "ndl"
