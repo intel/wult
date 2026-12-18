@@ -146,7 +146,7 @@ class NdlRawDataProvider(_RawDataProvider.DrvRawDataProviderBase,
         # 'phc2sys' process in background in order to keep the host and NIC clocks in sync.
 
         # Get the TAI offset first.
-        stdout, _ = self._pman.run_verify(f"{self._helper_path} --tai-offset")
+        stdout, _ = self._pman.run_verify(f"{self._helper_path} --tai-offset", su=True)
         tai_offset = self._get_line(prefix="TAI offset", line=stdout)
         if not Trivial.is_int(tai_offset):
             raise Error(f"unexpected 'ndl-helper --tai-offset' output:\n{stdout}")

@@ -249,7 +249,7 @@ class HelperRawDataProviderBase(RawDataProviderBase):
         cmd = f"{self._helper_path} {self._helper_opts}"
         if _LOG.getEffectiveLevel() == Logging.DEBUG:
             cmd += " -v"
-        self._proc = self._pman.run_async(cmd)
+        self._proc = self._pman.run_async(cmd, su=True)
 
     def _exit_helper(self):
         """Make the helper program exit."""
@@ -267,7 +267,7 @@ class HelperRawDataProviderBase(RawDataProviderBase):
             _LOG.warning("the '%s' program PID %d%s failed to exit, killing it",
                          self._helpername, self._proc.pid, self._pman.hostmsg)
             ProcHelpers.signal_pids((self._proc.pid,), include_children=True, must_die=False,
-                                  pman=self._pman)
+                                  pman=self._pman, su=True)
 
         self._proc.close()
         self._proc = None
@@ -278,13 +278,13 @@ class HelperRawDataProviderBase(RawDataProviderBase):
         # Kill stale helper process, if any.
         regex = f"^.*{self._helper_path} .*$"
         ProcHelpers.signal_processes(regex, log=True, name=f"stale '{self._helpername}' process",
-                                   pman=self._pman)
+                                   pman=self._pman, su=True)
 
     def _get_ldist_limits(self):
         """Returns the min. and max. launch distance supported by the driver."""
 
         cmd = f"{self._helper_path} --print-max-ldist"
-        stdout, _ = self._pman.run_verify(cmd)
+        stdout, _ = self._pman.run_verify(cmd, su=True)
 
         errmsg = f"ran the following command{self._pman.hostmsg}:\n{cmd}"
 
