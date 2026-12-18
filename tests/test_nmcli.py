@@ -30,6 +30,7 @@ class _FakeNmcliProcessManager:
         """
 
         self.cmds: list[tuple[str, dict[str, str] | None]] = []
+        self.verify_cmds: list[tuple[str, bool]] = []
         self._state = state
 
     def run(self, cmd: str, env: dict[str, str] | None = None, **_: Any) -> tuple[str, str, int]:
@@ -48,6 +49,21 @@ class _FakeNmcliProcessManager:
         self.cmds.append((cmd, env))
         return f"GENERAL.STATE:                          {self._state}\n", "", 0
 
+    def run_verify(self, cmd: str, su: bool = False) -> tuple[str, str]:
+        """
+        Record 'cmd' and 'su' instead of running 'cmd'.
+
+        Args:
+            cmd: The command to record.
+            su: The 'su' argument value to record.
+
+        Returns:
+            Empty standard output and standard error.
+        """
+
+        self.verify_cmds.append((cmd, su))
+        return "", ""
+
 @pytest.mark.parametrize(("state", "managed"), (("10 (unmanaged)", False),
                                                 ("100 (connected)", True)))
 def test_is_managed_locale(state: str, managed: bool):
@@ -64,3 +80,14 @@ def test_is_managed_locale(state: str, managed: bool):
         assert nmcli.is_managed("eth0") is managed
 
     assert pman.cmds == [("nmcli --fields GENERAL.STATE dev show 'eth0'", {"LC_ALL": "C"})]
+
+def test_toggle_managed_su():
+    """Test that 'unmanage()' and 'restore_managed()' run 'nmcli' with superuser privileges."""
+
+    pman = _FakeNmcliProcessManager("100 (connected)")
+    with _Nmcli.Nmcli(pman=pman) as nmcli:
+        nmcli.unmanage("eth0")
+        nmcli.restore_managed()
+
+    assert pman.verify_cmds == [("nmcli dev set 'eth0' managed no", True),
+                                ("nmcli dev set 'eth0' managed yes", True)]

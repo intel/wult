@@ -24,7 +24,7 @@ class Nmcli(ClassHelpers.SimpleCloseContext):
         else:
             state = "no"
 
-        self._pman.run_verify(f"nmcli dev set '{ifname}' managed {state}")
+        self._pman.run_verify(f"nmcli dev set '{ifname}' managed {state}", su=True)
 
     def is_managed(self, ifname):
         """
