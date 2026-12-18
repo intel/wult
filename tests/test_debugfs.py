@@ -135,7 +135,7 @@ def test_raw_data_provider_mount(monkeypatch: pytest.MonkeyPatch):
     assert pman.cmds == [_UMOUNT_CMD]
 
 def test_ftrace_umount():
-    """Test that 'FTrace.close()' unmounts the debugfs it mounted."""
+    """Test that 'FTrace.close()' unmounts the debugfs it mounted, and only once."""
 
     pman = _FakeProcessManager()
     ftrace = _FTrace.FTrace.__new__(_FTrace.FTrace)
@@ -146,10 +146,11 @@ def test_ftrace_umount():
     ftrace._unmount_debugfs = True
 
     ftrace.close()
+    ftrace.close()
     assert pman.cmds == [_UMOUNT_CMD]
 
 def test_raw_data_provider_umount():
-    """Test that 'DrvRawDataProviderBase.close()' unmounts the debugfs it mounted."""
+    """Test that 'DrvRawDataProviderBase.close()' unmounts the debugfs it mounted, and only once."""
 
     pman = _FakeProcessManager()
     cls = _RawDataProvider.DrvRawDataProviderBase
@@ -160,6 +161,7 @@ def test_raw_data_provider_umount():
     provider.debugfs_mntpoint = _MNTPOINT
     provider._unmount_debugfs = True
 
+    provider.close()
     provider.close()
     assert pman.cmds == [_UMOUNT_CMD]
 

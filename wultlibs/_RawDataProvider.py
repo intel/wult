@@ -184,6 +184,7 @@ class DrvRawDataProviderBase(RawDataProviderBase):
             self.drvobjs = []
 
         if getattr(self, "_unmount_debugfs", None):
+            self._unmount_debugfs = False
             try:
                 self._pman.run_verify(f"umount {shlex.quote(str(self.debugfs_mntpoint))}",
                                       su=True)

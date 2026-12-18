@@ -175,6 +175,7 @@ class FTrace(ClassHelpers.SimpleCloseContext):
                 self._disable_tracing = False
 
         if getattr(self, "_unmount_debugfs", None):
+            self._unmount_debugfs = False
             with contextlib.suppress(Error):
                 self._pman.run_verify(f"umount {shlex.quote(str(self._debugfs_mntpoint))}",
                                       su=True)
