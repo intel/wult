@@ -84,7 +84,8 @@ class _DeviceBase(ClassHelpers.SimpleCloseContext):
         self.dmesg_obj = None
 
         if dmesg:
-            self.dmesg_obj = Dmesg.Dmesg(pman=self._pman)
+            # The 'kernel.dmesg_restrict' sysctl may allow only superusers to read the kernel log.
+            self.dmesg_obj = Dmesg.Dmesg(pman=self._pman, su=True)
             self.dmesg_obj.run(capture=True)
 
         # Device information dictionary. Every subclass is expected to provide the following keys.
