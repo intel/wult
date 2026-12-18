@@ -10,6 +10,7 @@ This module provides API for dealing with Linux function trace buffer.
 """
 
 import contextlib
+import shlex
 from pepclibs.helperlibs import Logging, ClassHelpers, ProcHelpers
 from pepclibs.helperlibs.Exceptions import Error, ErrorNotSupported, ErrorTimeOut
 from statscollectlibs.helperlibs import FSHelpers
@@ -174,6 +175,6 @@ class FTrace(ClassHelpers.SimpleCloseContext):
 
         if getattr(self, "_unmount_debugfs", None):
             with contextlib.suppress(Error):
-                self._pman.run(f"unmount {self._debugfs_mntpoint}")
+                self._pman.run_verify(f"umount {shlex.quote(str(self._debugfs_mntpoint))}")
 
         ClassHelpers.close(self, unref_attrs=("_reader", "_pman"))

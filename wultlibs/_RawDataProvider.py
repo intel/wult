@@ -9,6 +9,7 @@
 This module implements the base class for raw data provider classes.
 """
 
+import shlex
 from pepclibs.helperlibs import Logging, Trivial, ClassHelpers, KernelModule, ProcHelpers
 from pepclibs.helperlibs.Exceptions import Error, ErrorTimeOut
 from statscollectlibs.helperlibs import FSHelpers
@@ -184,7 +185,7 @@ class DrvRawDataProviderBase(RawDataProviderBase):
 
         if getattr(self, "_unmount_debugfs", None):
             try:
-                self._pman.run("unmount {self.debugfs_mntpoint}")
+                self._pman.run_verify(f"umount {shlex.quote(str(self.debugfs_mntpoint))}")
             except Error as err:
                 _LOG.warning(err)
 
