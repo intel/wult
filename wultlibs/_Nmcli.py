@@ -32,8 +32,9 @@ class Nmcli(ClassHelpers.SimpleCloseContext):
         otherwise.
         """
 
+        # The checks below match English 'nmcli' messages and state names, so force the C locale.
         cmd = f"nmcli --fields GENERAL.STATE dev show '{ifname}'"
-        stdout, stderr, exitcode = self._pman.run(cmd)
+        stdout, stderr, exitcode = self._pman.run(cmd, env={"LC_ALL": "C"})
         if exitcode:
             if "not found" in stderr or "not running" in stderr:
                 return False
