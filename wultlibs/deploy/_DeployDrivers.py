@@ -103,7 +103,8 @@ class DeployDrivers(DeployInstallableBase.DeployInstallableBase):
                 self._spman.rsync(srcpath, dstpath, remotesrc=self._bpman.is_remote,
                                   remotedst=self._spman.is_remote)
 
-                if installed_module and installed_module.resolve() != dstpath.resolve():
+                if installed_module and \
+                   self._spman.abspath(installed_module) != self._spman.abspath(dstpath):
                     _LOG.debug("removing old module '%s'%s", installed_module, self._spman.hostmsg)
                     self._spman.run_verify(f"rm -f '{installed_module}'")
 
