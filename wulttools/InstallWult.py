@@ -26,7 +26,7 @@ except ImportError:
     # We can live without argcomplete, we only lose tab completions.
     argcomplete = None
 
-from pepclibs.helperlibs import ProcessManager, ArgParse, Logging
+from pepclibs.helperlibs import ProcessManager, ArgParse, Logging, Trivial
 from pepclibs.helperlibs.Exceptions import Error
 from pepctools import PythonPrjInstaller, InstallPepc
 from statscollecttools import InstallStatsCollect
@@ -261,7 +261,7 @@ def _main(pman: ProcessManagerType, cmdl: _CmdlineArgsTypedDict):
         pepc_src = InstallPepc.PEPC_GIT_INSTALL_SRC
         stc_src = InstallStatsCollect.STC_GIT_INSTALL_SRC
     else:
-        parent = Path(src_path).resolve().parent
+        parent = Trivial.realpath(src_path).parent
         pepc_src = str(parent / "pepc")
         stc_src = str(parent / "stats-collect")
 
